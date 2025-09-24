@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Sensitivity Generator</title>
+  <style>
+    /* --------- Global Style ---------- */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ffb800, #ff6600);
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #000;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 184, 0, 0.4);
+    }
+
+    h2 {
+      color: #ffb800;
+      margin-bottom: 15px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    select {
+      background: #222;
+      color: #fff;
+      border: 1px solid #ffb800;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff6600, #ffb800);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffb800;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      box-shadow: inset 0 0 10px #ffb800;
+    }
+
+    .diamond-btn {
+      margin-top: 25px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .diamond-btn:hover {
+      box-shadow: 0 0 15px #00c6ff;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Free Fire Sensitivity Generator
+  </header>
+
+  <div class="container">
+    <h2>🎮 Select Your Mobile Model</h2>
+
+    <!-- Dropdown of phones -->
+    <select id="phoneSelect">
+      <option value="">-- Select Phone --</option>
+      <option value="iPhone 14 Pro Max">iPhone 14 Pro Max</option>
+      <option value="iPhone 12">iPhone 12</option>
+      <option value="Samsung Galaxy S23">Samsung Galaxy S23</option>
+      <option value="Realme 8">Realme 8</option>
+      <option value="Redmi Note 10">Redmi Note 10</option>
+      <option value="Infinix Hot 11">Infinix Hot 11</option>
+      <!-- Yahan aap 200+ models add kar sakte ho -->
+    </select>
+
+    <button onclick="generateSens()">Generate Sensitivity</button>
+
+    <div class="result-box" id="resultBox">
+      🔥 Select a phone to see sensitivity settings 🔥
+    </div>
+
+    <button class="diamond-btn" onclick="getDiamonds()">💎 Get Free 1000 Diamonds</button>
+  </div>
+
+  <footer>
+    Made with ❤️ by Fayaz Tumrani
+  </footer>
+
+  <script>
+    // Sensitivity data (demo sample)
+    const sensData = {
+      "iPhone 14 Pro Max": {
+        general: 95,
+        redDot: 90,
+        twoX: 85,
+        fourX: 80,
+        awm: 70
+      },
+      "iPhone 12": {
+        general: 92,
+        redDot: 88,
+        twoX: 82,
+        fourX: 78,
+        awm: 68
+      },
+      "Samsung Galaxy S23": {
+        general: 96,
+        redDot: 91,
+        twoX: 86,
+        fourX: 81,
+        awm: 72
+      },
+      "Realme 8": {
+        general: 90,
+        redDot: 86,
+        twoX: 80,
+        fourX: 76,
+        awm: 65
+      },
+      "Redmi Note 10": {
+        general: 88,
+        redDot: 84,
+        twoX: 78,
+        fourX: 74,
+        awm: 64
+      },
+      "Infinix Hot 11": {
+        general: 85,
+        redDot: 82,
+        twoX: 76,
+        fourX: 72,
+        awm: 60
+      }
+    };
+
+    function generateSens() {
+      const phone = document.getElementById("phoneSelect").value;
+      const resultBox = document.getElementById("resultBox");
+
+      if (phone === "") {
+        resultBox.innerHTML = "⚠️ Please select your phone model!";
+        return;
+      }
+
+      if (sensData[phone]) {
+        const s = sensData[phone];
+        resultBox.innerHTML = `
+          <h3>📱 ${phone}</h3>
+          <p><b>General:</b> ${s.general}</p>
+          <p><b>Red Dot:</b> ${s.redDot}</p>
+          <p><b>2X Scope:</b> ${s.twoX}</p>
+          <p><b>4X Scope:</b> ${s.fourX}</p>
+          <p><b>AWM:</b> ${s.awm}</p>
+          <p style="color:#00c6ff;font-weight:bold;">Perfect for Headshots! 🔫</p>
+        `;
+      } else {
+        resultBox.innerHTML = "❌ Sensitivity data not available for this model yet.";
+      }
+    }
+
+    function getDiamonds() {
+      window.open("https://www.tiktok.com/@fayaz.tumrani786", "_blank");
+    }
+  </script>
+
+</body>
+</html>
